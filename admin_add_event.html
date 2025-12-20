@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Add Event - Admin - Kalāvaah{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <div class="admin-card">
+        <div class="admin-header">
+            <h2>Add New Event</h2>
+            <p>Admin Panel - Add a new cultural event to the system</p>
+            <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+        </div>
+        
+        <form method="POST" action="{{ url_for('admin_add_event') }}" class="admin-form">
+            <!-- Event Title -->
+            <div class="form-group">
+                <label for="title">Event Title *</label>
+                <input type="text" id="title" name="title" required 
+                       placeholder="Enter event title" class="form-input"
+                       maxlength="200">
+            </div>
+            
+            <!-- Category -->
+            <div class="form-group">
+                <label for="category">Category *</label>
+                <select id="category" name="category" required class="form-input">
+                    <option value="">Select a category</option>
+                    <option value="Art">Art</option>
+                    <option value="Music">Music</option>
+                    <option value="Poetry">Poetry</option>
+                    <option value="Indian Heritage">Indian Heritage</option>
+                </select>
+            </div>
+            
+            <!-- Description -->
+            <div class="form-group">
+                <label for="description">Description *</label>
+                <textarea id="description" name="description" required 
+                          placeholder="Enter event description" 
+                          class="form-input" rows="5"></textarea>
+            </div>
+            
+            <!-- Date -->
+            <div class="form-group">
+                <label for="date">Event Date *</label>
+                <input type="date" id="date" name="date" required 
+                       class="form-input">
+            </div>
+            
+            <!-- Is Team Event -->
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="is_team_event" name="is_team_event" value="yes">
+                    <span>This is a team event</span>
+                </label>
+                <small class="form-help">Check this box if participants need to register as teams</small>
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block">Add Event</button>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-block" style="margin-top: 0.5rem; text-align: center; display: block;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

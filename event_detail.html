@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }} - Kalāvaah{% endblock %}
+
+{% block content %}
+<div class="event-detail-container">
+    <div class="event-detail-header">
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+        <div class="event-badges">
+            <span class="event-category-badge">{{ event.category }}</span>
+            {% if event.is_team_event %}
+                <span class="event-badge team">Team Event</span>
+            {% endif %}
+            {% if registration %}
+                <span class="event-badge registered">You are Registered</span>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="event-detail-content">
+        <div class="event-detail-main">
+            <h1 class="event-detail-title">{{ event.title }}</h1>
+            <div class="event-detail-meta">
+                <span class="event-date-large">📅 Date: {{ event.date }}</span>
+            </div>
+            
+            <div class="event-description-full">
+                <h3>About this Event</h3>
+                <p>{{ event.description }}</p>
+            </div>
+        </div>
+        
+        <div class="event-detail-sidebar">
+            {% if not registration %}
+                <!-- Registration Form -->
+                {% if event.is_team_event %}
+                    <div class="registration-card">
+                        <h3>Team Registration</h3>
+                        <p class="registration-info">This is a team event. Create a new team or join an existing one.</p>
+                        
+                        <!-- Create Team Form -->
+                        <div class="registration-section">
+                            <h4>Create a New Team</h4>
+                            <form method="POST" action="{{ url_for('register_event', event_id=event.id) }}" class="registration-form">
+                                <input type="hidden" name="action" value="create_team">
+                                <div class="form-group">
+                                    <label for="team_name">Team Name</label>
+                                    <input type="text" id="team_name" name="team_name" required 
+                                           placeholder="Enter team name" class="form-input">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Create Team</button>
+                            </form>
+                        </div>
+                        
+                        <div class="registration-divider">
+                            <span>OR</span>
+                        </div>
+                        
+                        <!-- Join Team Form -->
+                        <div class="registration-section">
+                            <h4>Join an Existing Team</h4>
+                            <form method="POST" action="{{ url_for('register_event', event_id=event.id) }}" class="registration-form">
+                                <input type="hidden" name="action" value="join_team">
+                                <div class="form-group">
+                                    <label for="team_code">Team Code</label>
+                                    <input type="text" id="team_code" name="team_code" required 
+                                           placeholder="Enter 6-character team code" 
+                                           maxlength="6" class="form-input" style="text-transform: uppercase;">
+                                    <small class="form-help">Ask your team leader for the team code</small>
+                                </div>
+                                <button type="submit" class="btn btn-secondary btn-block">Join Team</button>
+                            </form>
+                        </div>
+                    </div>
+                {% else %}
+                    <!-- Individual Registration -->
+                    <div class="registration-card">
+                        <h3>Register for this Event</h3>
+                        <p class="registration-info">This is an individual event. Click below to register.</p>
+                        <form method="POST" action="{{ url_for('register_event', event_id=event.id) }}" class="registration-form">
+                            <button type="submit" class="btn btn-primary btn-block">Register Now</button>
+                        </form>
+                    </div>
+                {% endif %}
+            {% else %}
+                <!-- Already Registered -->
+                <div class="registration-card registered">
+                    <h3>✓ You are Registered</h3>
+                    {% if event.is_team_event and user_team %}
+                        <div class="team-info">
+                            <p><strong>Team:</strong> {{ user_team.name }}</p>
+                            <p><strong>Team Code:</strong> <span class="team-code">{{ user_team.team_code }}</span></p>
+                            <small>Share this code with your teammates so they can join!</small>
+                        </div>
+                    {% else %}
+                        <p>You have successfully registered for this event. We look forward to your participation!</p>
+                    {% endif %}
+                </div>
+            {% endif %}
+            
+            <!-- Team List (for team events) -->
+            {% if event.is_team_event and teams %}
+                <div class="teams-list-card">
+                    <h3>Teams Registered</h3>
+                    <div class="teams-list">
+                        {% for team in teams %}
+                            <div class="team-item">
+                                <span class="team-name">{{ team.name }}</span>
+                                <span class="team-code-small">{{ team.team_code }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
